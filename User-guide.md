@@ -18,12 +18,6 @@ For Java Doc, please read: url.
 
 # Version history
 
-0.1 2016-10-13 added feature X, Y, Z
-
-0.2 2016-11-21 fix bug of X
-
-0.3 2016-12-07 something
-
 |Version|Publish Date|Description|
 |---|---|---|
 |0.1|2016-10-13|some feature|
