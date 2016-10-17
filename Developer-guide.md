@@ -1,7 +1,12 @@
 # Table of Contents
+
+[What is recently being worked on?](#what-is-recently-being-worked-on)
+
 [How to publish the library?](#how-to-publish-the-library)
 
-[Section2](#Section2)
+## What is recently being worked on?
+
+Please see trello boards: https://trello.com/lmismobilecore
 
 ## How to publish the library?
 
@@ -16,5 +21,3 @@
   This file should only exist in your development environment, **NOT** commited to github or uploaded to any public place.
 
 4. Run ```./gradlew clean bintrayUpload``` in the project root directory. That should upload the library to Jcenter and sync to maven central.
-
-## Section2
