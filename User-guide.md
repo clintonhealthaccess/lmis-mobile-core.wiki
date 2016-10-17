@@ -2,7 +2,7 @@
 
 Add lmis-mobile-core as dependency:
 
-TBD
+```compile 'org.openlmis.mobile:openlmis-mobile-core:0.0.1'```
 
 Use the x API to do xxx:
 
