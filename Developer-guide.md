@@ -1,5 +1,5 @@
 # Table of Contents
-[How to publish the library?](#How to publish the library?)
+[How to publish the library?](#how-to-publish-the-library)
 
 [Section2](#Section2)
 
