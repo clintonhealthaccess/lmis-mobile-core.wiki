@@ -12,7 +12,7 @@ Please see trello boards: https://trello.com/lmismobilecore
 
 ## CI
 
-
+Use the links below:
 
 [Jenkins](http://52.78.205.75:8080)
 
@@ -23,6 +23,8 @@ Please see trello boards: https://trello.com/lmismobilecore
 [Latest development version Javadoc](http://52.78.205.75:8080/job/openlmis-mobile-core/javadoc/)
 
 [Latest release version Javadoc(TBD, not published to maven central yet)]
+
+For more details of CI configuration: https://github.com/clintonhealthaccess/lmis-mobile-core/wiki/Jenkins
 
 ## How to publish the library?
 
