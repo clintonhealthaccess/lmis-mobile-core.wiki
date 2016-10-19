@@ -2,11 +2,25 @@
 
 [What is recently being worked on?](#what-is-recently-being-worked-on)
 
+[CI](#ci)
+
 [How to publish the library?](#how-to-publish-the-library)
 
 ## What is recently being worked on?
 
 Please see trello boards: https://trello.com/lmismobilecore
+
+## CI
+
+[Jenkins](http://52.78.205.75:8080)
+
+[Latest test report](http://52.78.205.75:8080/job/openlmis-mobile-core/test/?width=800&height=600)
+
+[Latest test coverage report]( http://52.78.205.75:8080/job/openlmis-mobile-core/lastSuccessfulBuild/artifact/openlmis-mobile-core/build/reports/jacoco/jacocoTestReleaseUnitTestReport/html/index.html)
+
+[Latest development version Javadoc](http://52.78.205.75:8080/job/openlmis-mobile-core/javadoc/)
+
+[Latest release version Javadoc](xxx)
 
 ## How to publish the library?
 
