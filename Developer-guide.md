@@ -16,11 +16,11 @@ Please see trello boards: https://trello.com/lmismobilecore
 
 [Latest test report](http://52.78.205.75:8080/job/openlmis-mobile-core/test/?width=800&height=600)
 
-[Latest test coverage report]( http://52.78.205.75:8080/job/openlmis-mobile-core/lastSuccessfulBuild/artifact/openlmis-mobile-core/build/reports/jacoco/jacocoTestReleaseUnitTestReport/html/index.html)
+[Latest coverage report]( http://52.78.205.75:8080/job/openlmis-mobile-core/lastSuccessfulBuild/artifact/openlmis-mobile-core/build/reports/jacoco/jacocoTestReleaseUnitTestReport/html/index.html)
 
 [Latest development version Javadoc](http://52.78.205.75:8080/job/openlmis-mobile-core/javadoc/)
 
-[Latest release version Javadoc](xxx)
+[Latest release version Javadoc(TBD, not published to maven central yet)]
 
 ## How to publish the library?
 
