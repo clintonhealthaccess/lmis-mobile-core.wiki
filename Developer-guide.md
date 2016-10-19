@@ -12,6 +12,8 @@ Please see trello boards: https://trello.com/lmismobilecore
 
 ## CI
 
+
+
 [Jenkins](http://52.78.205.75:8080)
 
 [Latest test report](http://52.78.205.75:8080/job/openlmis-mobile-core/test/?width=800&height=600)
