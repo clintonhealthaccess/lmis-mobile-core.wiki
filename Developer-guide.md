@@ -39,3 +39,5 @@ For more details of CI configuration: https://github.com/clintonhealthaccess/lmi
   This file should only exist in your development environment, **NOT** commited to github or uploaded to any public place.
 
 4. Run ```./gradlew clean bintrayUpload``` in the project root directory. That should upload the library to Jcenter and sync to maven central.
+
+This will publish the library to JCenter, to sync to maven central, a manual step is required. You need to go to bintray.com and click "Maven Central".
