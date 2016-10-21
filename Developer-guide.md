@@ -40,4 +40,8 @@ For more details of CI configuration: https://github.com/clintonhealthaccess/lmi
 
 4. Run ```./gradlew clean bintrayUpload``` in the project root directory.
 
+And always remember to tag the commit that you publish.
+
 This will publish the library to **JCenter**, to sync to **maven central**, a manual step is required. You need to go to bintray.com and click "Maven Central".
+
+**Alternatively**, you can use the **ship-n-tag** Jenkins job to publish the library.
