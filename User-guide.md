@@ -2,7 +2,7 @@
 
 Add openlmis-mobile-core as dependency:
 
-```
+```gradle
 compile 'org.openlmis.mobile:openlmis-mobile-core:0.0.1.I0'
 ```
 
