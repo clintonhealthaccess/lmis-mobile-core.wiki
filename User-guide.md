@@ -18,7 +18,7 @@ TBD
 
 For more details of how the APIs are designed, please read: Url TBD.
 
-For Java Doc, please read: Url TBD.
+For Java Doc, please read:  [![Javadocs](http://javadoc.io/badge/org.openlmis.mobile/openlmis-mobile-core.svg)](http://javadoc.io/doc/org.openlmis.mobile/openlmis-mobile-core)
 
 # Version history
 
