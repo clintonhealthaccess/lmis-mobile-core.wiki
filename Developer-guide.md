@@ -28,6 +28,17 @@ For more details of CI configuration: https://github.com/clintonhealthaccess/lmi
 
 ## Publish the library
 
+### Use CI to publish automatically
+
+When you are ready to publish a new version to JCenter and Maven Central:
+* update version number in ```version.properties```
+* push it
+* use the Jenkins job call "ship-n-tag" to publish
+
+This will publish the library to JCenter and tag the latest commit with the version number.
+
+### Publish using your local development environment
+
 1. Sign up for a bintray.com account.
 2. Ask pfcui@thoughtworks.com to add your bintray user to the organization that owns the library's maven repository.
 3. In your local.properties file, add the following content:
@@ -40,8 +51,6 @@ For more details of CI configuration: https://github.com/clintonhealthaccess/lmi
 
 4. Run ```./gradlew clean bintrayUpload``` in the project root directory.
 
-And always remember to **tag** the commit that you publish.
+And always remember to **tag** the commit that you publish. (If you use the Jenkins job, tagging is handled already)
 
-**Alternatively**, you can use the **ship-n-tag** Jenkins job to publish the library.
-
-This will publish the library to **JCenter**, to sync to **maven central**, a manual step is required. You need to go to bintray.com and click "Maven Central".
+Both of these approaches will publish the library to **JCenter**, to sync to **maven central**, a manual step is required. You need to go to bintray.com and click "Maven Central".
