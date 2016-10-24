@@ -3,7 +3,7 @@
 Add openlmis-mobile-core as dependency:
 
 ```gradle
-compile 'org.openlmis.mobile:openlmis-mobile-core:0.0.1.I0'
+compile 'org.openlmis.mobile:openlmis-mobile-core:0.0.4.I0'
 ```
 
 (It's released to **both JCenter and Maven Central**, you should be able to get it if you use either)
