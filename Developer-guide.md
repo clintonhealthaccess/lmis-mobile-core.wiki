@@ -6,6 +6,8 @@
 
 [Publish the library](#publish-the-library)
 
+[Version strategy](#version-strategy)
+
 ## Story board
 
 Please see trello boards: https://trello.com/lmismobilecore
@@ -54,3 +56,7 @@ This will publish the library to JCenter and tag the latest commit with the vers
 And always remember to **tag** the commit that you publish. (If you use the Jenkins job, tagging is handled already)
 
 Both of these approaches will publish the library to **JCenter**, to sync to **maven central**, a manual step is required. You need to go to bintray.com and click "Maven Central".
+
+## Version strategy
+
+Follow this: http://semver.org/
