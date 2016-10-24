@@ -59,4 +59,4 @@ Both of these approaches will publish the library to **JCenter**, to sync to **m
 
 ## Version strategy
 
-Follow this: http://semver.org/
+Follow this: http://semver.org/, loosely.
