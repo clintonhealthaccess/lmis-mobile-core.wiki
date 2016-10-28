@@ -47,35 +47,48 @@ This job runs once every week, generating a tarball about 1.3GB. The file is upl
 Given the S3 price: https://aws.amazon.com/s3/pricing/,
 this will be nearly free.
 
-## Ref UI publish to fdroid
+## Ref UI publish to f-droid
 
-The Ref UI repo is sharing the same CI with the core lib repo.
+3 things need to be done to make an **automated** publication channel with f-droid:
 
-The publish to fdroid job is basically just copying apk file from upstream job and putting it to a special directory called **"repo"**.
+1. Automated process to build the app and put the apk file into the right directory
+2. A way to refresh the f-droid repo directory **periodically** or **on demand**
+3. A way to serve the f-droid repo directory to the web
 
-The directory name **has to be** repo for fdroid to recognize it.
+In the Ref UI's specific case, those 3 things are:
 
-Having this job alone won't be enough, we also have to have something else that is running in the **host machine**:
-```shell
+1. http://52.78.205.75:8080/view/Ref-UI/ the Ref UI Jenkins build pipeline.
 
-docker run -d -v /home/ubuntu/ci/docker_jenkins_home/jh/workspace/publish-refui-to-fdroid/:/apk/ --restart unless-stopped cuipengfei/docker-fdroid-rebuild
+  It build the app, generates the apk file, and copies it to a specific location.
 
-docker run -d -v /home/ubuntu/ci/docker_jenkins_home/jh/workspace/publish-refui-to-fdroid/repo:/usr/share/nginx/html:ro -p 8081:80 --restart unless-stopped nginx
+2. The f-droid server tool docker image
 
-```
+  ```shell
 
-This docker image ```cuipengfei/docker-fdroid-rebuild``` will **keep refreshing** the job's workspace, so whenever there is a new apk file put in there, the fdroid repo will be updated.
+  docker run -d -v /home/ubuntu/ci/docker_jenkins_home/jh/workspace/publish-refui-to-fdroid/:/apk/ --restart unless-stopped cuipengfei/docker-fdroid-rebuild
 
-This docker image ```nginx``` will expose the repo to the web, so that fdroid client app can download metadata and apk files.
+  ```
+
+  This will **keep refreshing** the Jenkins job's workspace, so whenever there is a new apk file put in there, the f-droid repo will be updated to reflect that.
+
+3. The nginx docker image
+
+  ```
+
+  docker run -d -v /home/ubuntu/ci/docker_jenkins_home/jh/workspace/publish-refui-to-fdroid/repo:/usr/share/nginx/html:ro -p 8081:80 --restart unless-stopped nginx
+
+  ```
+
+  nginx will expose the repo to the web, so that fdroid client app can download metadata and apk files.
 
 Notice that those two containers are mapped to **different directory**, the fdroid image needs the whole workspace directory to be a fdroid repo. The nginx container only needs the repo directory.
 
 ### Pitfall
 
-There are a few things to be careful of if you were to do anything similar.
+There are a few things to be careful of if you were to do something similar.
 
-1. It's hard to install fdroid server tools inside Jenkins, since Jenkins is running in a container that is based on a stripped linux distro.
+1. It's hard to install fdroid server tools inside Jenkins, if Jenkins is running in a container that is based on a stripped linux distro.
 
 2. It's nasty to try to run docker in docker, so stay away from running docker in Jenkins that itself is in a container.
 
-3. The fdroid docker image from gotsunami is outdated. So use ```cuipengfei/docker-fdroid-rebuild```, it's rebuild base on gotsunami's Dockerfile.
+3. The fdroid docker image from gotsunami is outdated. So use ```cuipengfei/docker-fdroid-rebuild```, it's rebuilt base on gotsunami's Dockerfile.
