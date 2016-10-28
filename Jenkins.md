@@ -63,7 +63,7 @@ In the Ref UI's specific case, those 3 things are:
 
 2. The f-droid server tool docker image
 
-  ```shell
+  ```
 
   docker run -d -v /home/ubuntu/ci/docker_jenkins_home/jh/workspace/publish-refui-to-fdroid/:/apk/ --restart unless-stopped cuipengfei/docker-fdroid-rebuild
 
