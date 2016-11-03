@@ -69,7 +69,7 @@ In the Ref UI's specific case, those 3 things are:
 
   ```
 
-  This will **keep refreshing** the Jenkins job's workspace, so whenever there is a new apk file put in there, the f-droid repo will be updated to reflect that.
+  This will **refresh** the Jenkins job's workspace when there is an **apk file change**, so whenever there is a new apk file put in there, the f-droid repo will be updated to reflect that.
 
 3. The nginx docker image
 
