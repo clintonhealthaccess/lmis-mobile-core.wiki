@@ -15,9 +15,10 @@ This part ```-v /etc/localtime:/etc/localtime -e JAVA_OPTS=-Duser.timezone=UTC+8
 
 This part ```--restart unless-stopped``` is to make sure Jenkins would start after EC2 **reboots**.
 
-This part ```-v /var/run/docker.sock:/var/run/docker.sock``` is to make Jenkins share docker daemon with its host machine.
+This part ```-v /var/run/docker.sock:/var/run/docker.sock``` is to make Jenkins use docker socket of its host machine.
 
-The docker image used is ```lmis/jenkins-dood```, dood stands for docker outside of docker, which refers to the capability of sharing daemon with the host. It enables Jenkins(that is running in a docker container itself) to run docker commands.
+The docker image used is ```lmis/jenkins-dood```, dood stands for docker outside of docker, which refers to the capability of sharing sharing the docker socket between the host and the container.
+It enables Jenkins(that is running in a docker container itself) to run docker commands that will end up executed by its host machine.
 
 ## JavaDoc
 
@@ -56,42 +57,43 @@ Given the S3 price: https://aws.amazon.com/s3/pricing/, this will not cost too m
 
 ## Ref UI publish to f-droid
 
-3 things need to be done to make an **automated** publication channel with f-droid:
+A few things need to be in place to make an **automated** publication channel with f-droid:
 
-1. Automated process to build the app and put the apk file into the right directory
-2. A way to refresh the f-droid repo directory **periodically** or **on demand**
-3. A way to serve the f-droid repo directory to the web
+1. A f-droid repository directory that contains your specific **configuration**
+2. Automated process to **build** the app and put the **apk** file into the right directory
+3. A way to **update** the f-droid repo directory
+4. A way to **serve** the f-droid repo directory to the web
 
-In the Ref UI's specific case, those 3 things are:
+In the Ref UI's specific case, those things are:
 
-1. http://52.78.205.75:8080/view/Ref-UI/ the Ref UI Jenkins build pipeline.
+1. https://github.com/clintonhealthaccess/lmis-mobile-core-refui/tree/master/publication_channel
 
-  It build the app, generates the apk file, and copies it to a specific location.
+  Use contents of this directory as template, modify ```config.py``` to fill in your passwords.
 
-2. The f-droid server tool docker image
+2. http://52.78.205.75:8080/view/Ref-UI/ the Ref UI Jenkins build pipeline.
 
-  ```
+  It build the app, generates the apk file, and copies the apk file to the repo directory mentioned above.
 
-  docker run -d -v /home/ubuntu/ci/docker_jenkins_home/jh/workspace/publish-refui-to-fdroid/:/apk/ --restart unless-stopped cuipengfei/docker-fdroid-rebuild
-
-  ```
-
-  This will **refresh** the Jenkins job's workspace when there is an **apk file change**, so whenever there is a new apk file put in there, the f-droid repo will be updated to reflect that.
-
-3. The nginx docker image
+3. The f-droid server tool docker image
 
   ```
+  docker run -d -v /home/ubuntu/ci/docker_jenkins_home/jh/workspace/publish-refui-to-fdroid/:/apk/ cuipengfei/docker-fdroid-rebuild
+  ```
 
+  This will **update** f-droid repository when there is an **apk file change**, so whenever there is a new apk file put in there, the f-droid repo will be updated to reflect that.
+
+  I could also generate jks file based on config.py if a jks file is not already present.
+
+4. The nginx docker image
+
+  ```
   docker run -d -v /home/ubuntu/ci/docker_jenkins_home/jh/workspace/publish-refui-to-fdroid/repo:/usr/share/nginx/html:ro -p 8081:80 --restart unless-stopped nginx
-
   ```
 
   nginx will expose the repo to the web, so that fdroid client app can download metadata and apk files.
 
-Notice that those two containers are mapped to **different directory**, the fdroid image needs the whole workspace directory to be a fdroid repo. The nginx container only needs the repo directory.
+Notice that those two containers are mapped to **different directory**, the f-droid image needs the whole workspace directory to make a f-droid repo. The nginx container only needs to expose the repo directory(make sure you do **NOT** expose the whole directory through nginx, that will make your secrets public).
 
 ### Pitfall
 
 The fdroid docker image from gotsunami is outdated. So use ```cuipengfei/docker-fdroid-rebuild```, it's rebuilt base on gotsunami's Dockerfile.
-
-## 
