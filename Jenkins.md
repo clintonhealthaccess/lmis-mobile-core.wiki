@@ -1,3 +1,11 @@
+<!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
+
+	- [JavaDoc](#javadoc)
+	- [Backup](#backup)
+	- [Ref UI publish to f-droid](#ref-ui-publish-to-f-droid)
+		- [Pitfall](#pitfall)
+
+<!-- /TOC -->
 
 Jenkins was started on EC2 by running:
 
