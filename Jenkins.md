@@ -109,6 +109,6 @@ The fdroid docker image from gotsunami is outdated. So use ```cuipengfei/docker-
 
 # OpenLMIS docker image
 
-The OpenLMIS docker image is built continuously, every time there is a **successful(CI passes)** new push to the OpenLMIS moz branch, there will be a new tag here: https://hub.docker.com/r/lmis/openlmis2server/tags/.
+The OpenLMIS docker image is built continuously by this Jenkins job: http://52.78.205.75:8080/job/build-openlmis-docker-image/, every time there is a **successful(CI passes)** new push to the OpenLMIS moz branch, there will be a new tag here: https://hub.docker.com/r/lmis/openlmis2server/tags/.
 
 This images's ```latest``` tag always points to the last successful push. The previous tags are also kept. Tags follow this Jenkins job's build number: https://52.69.16.156:8080/view/Open-lmis%20web/job/Lmis-cubes/.
