@@ -1,12 +1,9 @@
-# Table of Contents
-
-[Story board](#story-board)
-
-[CI](#ci)
-
-[Publish the library](#publish-the-library)
-
-[Version strategy](#version-strategy)
+- [Story board](#story-board)
+- [CI](#ci)
+- [Publish the library](#publish-the-library)
+	- [Use CI to publish automatically](#use-ci-to-publish-automatically)
+	- [Publish using your local development environment](#publish-using-your-local-development-environment)
+- [Version strategy](#version-strategy)
 
 ## Story board
 
