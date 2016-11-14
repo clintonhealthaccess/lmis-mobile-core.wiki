@@ -1,8 +1,11 @@
+<!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 - [JavaDoc](#javadoc)
 - [Backup](#backup)
 - [Ref UI publish to f-droid](#ref-ui-publish-to-f-droid)
 	- [Pitfall](#pitfall)
+
+<!-- /TOC -->
 
 Jenkins was started on EC2 by running:
 
@@ -25,7 +28,7 @@ This part ```-v /var/run/docker.sock:/var/run/docker.sock``` is to make Jenkins 
 The docker image used is ```lmis/jenkins-dood```, dood stands for docker outside of docker, which refers to the capability of sharing sharing the docker socket between the host and the container.
 It enables Jenkins(that is running in a docker container itself) to run docker commands that will end up executed by its host machine.
 
-## JavaDoc
+# JavaDoc
 
 JavaDoc of this library's APIs is generated for each build. To make that available for online browsing, we have to change Jenkins default content security policy settings.
 
@@ -35,7 +38,7 @@ JavaDoc of this library's APIs is generated for each build. To make that availab
 
 This groovy script runs every time after Jenkins restarts, to change default content security policy settings.
 
-## Backup
+# Backup
 
 There is a job in Jenkins called "self-backup", it does what the name suggests, it backs Jenkins itself up to S3.
 
@@ -60,7 +63,7 @@ This job runs once every week, generating a tarball about 1.5GB. The file is upl
 
 Given the S3 price: https://aws.amazon.com/s3/pricing/, this will not cost too much.
 
-## Ref UI publish to f-droid
+# Ref UI publish to f-droid
 
 A few things need to be in place to make an **automated** publication channel with f-droid:
 
@@ -99,6 +102,6 @@ In the Ref UI's specific case, those things are:
 
 Notice that those two containers are mapped to **different directory**, the f-droid image needs the whole workspace directory to make a f-droid repo. The nginx container only needs to expose the repo directory(make sure you do **NOT** expose the whole directory through nginx, that will make your secrets public).
 
-### Pitfall
+## Pitfall
 
 The fdroid docker image from gotsunami is outdated. So use ```cuipengfei/docker-fdroid-rebuild```, it's rebuilt base on gotsunami's Dockerfile.
