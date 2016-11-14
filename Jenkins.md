@@ -4,6 +4,7 @@
 - [Backup](#backup)
 - [Ref UI publish to f-droid](#ref-ui-publish-to-f-droid)
 	- [Pitfall](#pitfall)
+- [OpenLMIS docker image](#openlmis-docker-image)
 
 <!-- /TOC -->
 
@@ -105,3 +106,9 @@ Notice that those two containers are mapped to **different directory**, the f-dr
 ## Pitfall
 
 The fdroid docker image from gotsunami is outdated. So use ```cuipengfei/docker-fdroid-rebuild```, it's rebuilt base on gotsunami's Dockerfile.
+
+# OpenLMIS docker image
+
+The OpenLMIS docker image is built continuously, every time there is a **successful(CI passes)** new push to the OpenLMIS moz branch, there will be a new tag here: https://hub.docker.com/r/lmis/openlmis2server/tags/.
+
+This images's ```latest``` tag always points to the last successful push. The previous tags are also kept. Tags follow this Jenkins job's build number: https://52.69.16.156:8080/view/Open-lmis%20web/job/Lmis-cubes/.
