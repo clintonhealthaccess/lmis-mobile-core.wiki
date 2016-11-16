@@ -12,19 +12,20 @@ Jenkins was started on EC2 by running:
 
 ```
 docker run -d -p 8080:8080 -p 50000:50000 \
-  -v /home/ubuntu/ci/docker_jenkins_home/jh:/var/jenkins_home \
+  -v /home/ubuntu/ci/var/jenkins_home:/var/jenkins_home \
   -v /etc/localtime:/etc/localtime \
-  -e JAVA_OPTS=-Duser.timezone=UTC+8 \
+	-e JAVA_OPTS=-Duser.timezone=UTC+8 \
   -v /var/run/docker.sock:/var/run/docker.sock \
   --restart unless-stopped \
   lmis/jenkins-dood
 ```
 
-This part ```-v /etc/localtime:/etc/localtime -e JAVA_OPTS=-Duser.timezone=UTC+8``` is for Jenkins to use UTC+8 **timezone**.
-
-This part ```--restart unless-stopped``` is to make sure Jenkins would start after EC2 **reboots**.
+This part ```-v /etc/localtime:/etc/localtime``` makes the docker container use the host machine's timezone.
+This part ```-e JAVA_OPTS=-Duser.timezone=UTC+8``` is for Jenkins' Java process to use UTC+8 timezone.
 
 This part ```-v /var/run/docker.sock:/var/run/docker.sock``` is to make Jenkins use docker socket of its host machine.
+
+This part ```--restart unless-stopped``` is to make sure Jenkins would start after EC2 **reboots**.
 
 The docker image used is ```lmis/jenkins-dood```, dood stands for docker outside of docker, which refers to the capability of sharing sharing the docker socket between the host and the container.
 It enables Jenkins(that is running in a docker container itself) to run docker commands that will end up executed by its host machine.
@@ -34,7 +35,7 @@ It enables Jenkins(that is running in a docker container itself) to run docker c
 JavaDoc of this library's APIs is generated for each build. To make that available for online browsing, we have to change Jenkins default content security policy settings.
 
 ```
-/home/ubuntu/ci/docker_jenkins_home/jh/init.groovy.d/enableJavaDoc.groovy
+/home/ubuntu/ci/var/jenkins_home/init.groovy.d/enableJavaDoc.groovy
 ```
 
 This groovy script runs every time after Jenkins restarts, to change default content security policy settings.
@@ -86,7 +87,7 @@ In the Ref UI's specific case, those things are:
 3. The f-droid server tool docker image
 
   ```
-  docker run -d -v /home/ubuntu/ci/docker_jenkins_home/jh/workspace/publish-refui-to-fdroid/:/apk/ cuipengfei/docker-fdroid-rebuild
+  docker run -d -v /home/ubuntu/ci/var/jenkins_home/workspace/publish-refui-to-fdroid/:/apk/ cuipengfei/docker-fdroid-rebuild
   ```
 
   This will **update** f-droid repository when there is an **apk file change**, so whenever there is a new apk file put in there, the f-droid repo will be updated to reflect that.
@@ -96,7 +97,7 @@ In the Ref UI's specific case, those things are:
 4. The nginx docker image
 
   ```
-  docker run -d -v /home/ubuntu/ci/docker_jenkins_home/jh/workspace/publish-refui-to-fdroid/repo:/usr/share/nginx/html:ro -p 8081:80 --restart unless-stopped nginx
+  docker run -d -v /home/ubuntu/ci/var/jenkins_home/workspace/publish-refui-to-fdroid/repo:/usr/share/nginx/html:ro -p 8081:80 --restart unless-stopped nginx
   ```
 
   nginx will expose the repo to the web, so that fdroid client app can download metadata and apk files.
